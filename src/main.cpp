@@ -2,7 +2,7 @@
 #include <windows.h>
 #include "robrun/gui.hpp"
 
-int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
     return robrun::run_gui();
 }
 #else
