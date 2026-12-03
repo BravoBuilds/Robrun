@@ -12,7 +12,7 @@ if(WIN32)
         src/logger.cpp
         src/config.cpp
     )
-    target_link_libraries(robrun PRIVATE comctl32)
+    target_link_libraries(robrun PRIVATE comctl32 comdlg32 gdi32 user32)
 else()
     add_executable(robrun
         src/main.cpp
