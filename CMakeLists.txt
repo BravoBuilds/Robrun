@@ -5,11 +5,22 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(robrun
-    src/main.cpp
-    src/logger.cpp
-    src/config.cpp
-)
+if(WIN32)
+    add_executable(robrun WIN32
+        src/main.cpp
+        src/gui.cpp
+        src/logger.cpp
+        src/config.cpp
+    )
+    target_link_libraries(robrun PRIVATE comctl32)
+else()
+    add_executable(robrun
+        src/main.cpp
+        src/gui.cpp
+        src/logger.cpp
+        src/config.cpp
+    )
+endif()
 
 target_include_directories(robrun PRIVATE include)
 
